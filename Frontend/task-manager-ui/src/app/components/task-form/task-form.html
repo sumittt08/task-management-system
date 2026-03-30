@@ -1,0 +1,36 @@
+<h2>{{ isEditMode ? 'Edit Task' : 'Create Task' }}</h2>
+
+<form (ngSubmit)="onSubmit()">
+
+  <div>
+    <label>Title</label>
+    <input type="text" [(ngModel)]="task.title" name="title" required>
+  </div>
+
+  <br>
+
+  <div>
+    <label>Description</label>
+    <textarea [(ngModel)]="task.description" name="description"></textarea>
+  </div>
+
+  <br>
+
+  <div>
+    <label>
+      <input type="checkbox" [(ngModel)]="task.isCompleted" name="isCompleted">
+      Completed
+    </label>
+  </div>
+
+  <br>
+
+  <button type="submit">
+    {{ isEditMode ? 'Update Task' : 'Create Task' }}
+  </button>
+
+</form>
+
+<br>
+
+<button routerLink="/">⬅ Back</button>
